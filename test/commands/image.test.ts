@@ -7,7 +7,7 @@ import { setSlot } from "../../src/auth/config.js";
 
 const postMock = vi.fn();
 vi.mock("../../src/api/client.js", () => ({
-  OpperApi: vi.fn().mockImplementation(() => ({ post: postMock })),
+  OpperApi: vi.fn().mockImplementation(function () { return { post: postMock }; }),
 }));
 
 const { imageGenerateCommand } = await import("../../src/commands/image.js");

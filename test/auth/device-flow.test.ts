@@ -5,10 +5,9 @@ const startDeviceAuth = vi.fn();
 const pollDeviceToken = vi.fn();
 
 vi.mock("@opperai/login", () => ({
-  OpperLogin: vi.fn().mockImplementation(() => ({
-    startDeviceAuth,
-    pollDeviceToken,
-  })),
+  OpperLogin: vi.fn().mockImplementation(function () {
+    return { startDeviceAuth, pollDeviceToken };
+  }),
 }));
 
 const { runDeviceFlow } = await import("../../src/auth/device-flow.js");

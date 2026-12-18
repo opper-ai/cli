@@ -34,7 +34,7 @@ describe("chat menu", () => {
     mocks.autocomplete.mockResolvedValue("provider/model-a");
     mocks.resolveApiContext.mockResolvedValue(context);
     mocks.get.mockResolvedValue({ data: [{ id: "provider/model-a" }] });
-    mocks.api.mockImplementation(() => ({ get: mocks.get }));
+    mocks.api.mockImplementation(function () { return { get: mocks.get }; });
     mocks.chatCommand.mockResolvedValue(undefined);
   });
 

@@ -6,7 +6,7 @@ const getMock = vi.fn();
 const postMock = vi.fn();
 const delMock = vi.fn();
 vi.mock("../../src/api/client.js", () => ({
-  OpperApi: vi.fn().mockImplementation(() => ({ get: getMock, post: postMock, del: delMock })),
+  OpperApi: vi.fn().mockImplementation(function () { return { get: getMock, post: postMock, del: delMock }; }),
 }));
 
 const { modelsListCommand } = await import("../../src/commands/models.js");
