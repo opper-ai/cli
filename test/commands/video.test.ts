@@ -8,7 +8,7 @@ import { setSlot } from "../../src/auth/config.js";
 const postMock = vi.fn();
 const getMock = vi.fn();
 vi.mock("../../src/api/client.js", () => ({
-  OpperApi: vi.fn().mockImplementation(() => ({ post: postMock, get: getMock })),
+  OpperApi: vi.fn().mockImplementation(function () { return { post: postMock, get: getMock }; }),
 }));
 
 const { videoGenerateCommand } = await import("../../src/commands/video.js");

@@ -5,7 +5,7 @@ import { setSlot } from "../../src/auth/config.js";
 const getMock = vi.fn();
 const delMock = vi.fn();
 vi.mock("../../src/api/client.js", () => ({
-  OpperApi: vi.fn().mockImplementation(() => ({ get: getMock, del: delMock })),
+  OpperApi: vi.fn().mockImplementation(function () { return { get: getMock, del: delMock }; }),
 }));
 
 const {

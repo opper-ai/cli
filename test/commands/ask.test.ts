@@ -7,7 +7,7 @@ vi.mock("../../src/setup/skills.js", () => ({ installedTargets }));
 
 const streamMock = vi.fn();
 vi.mock("../../src/api/client.js", () => ({
-  OpperApi: vi.fn().mockImplementation(() => ({ stream: streamMock })),
+  OpperApi: vi.fn().mockImplementation(function () { return { stream: streamMock }; }),
 }));
 
 const { askCommand } = await import("../../src/commands/ask.js");
